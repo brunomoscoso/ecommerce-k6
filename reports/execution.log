@@ -1,0 +1,27 @@
+# Evidências de performance — E-commerce Lab
+
+Execução finalizada em 2026-12-11T16:00:03.466Z (UTC). Perfil: load.
+
+API: `http://127.0.0.1:3000`. Modelo fechado: 4 VUs no perfil load; think time base: 1 s. Modelo aberto: 25 iterações/s por endpoint no patamar load (3 cenários simultâneos, uma request por iteração). O perfil smoke limita a 1 VU e 1 iteração/s por endpoint.
+
+Critérios: média de duração ≤ 400 ms; HTTP 5xx ≤ 1%. Respostas 4xx e falhas de transporte são medidas separadamente e, se presentes, exigem investigação antes de atribuir a violação à API. As métricas da fase setup não entram nesta tabela.
+
+| Endpoint | Requisições | Média (ms) | P95 (ms) | HTTP 5xx | HTTP 4xx | Transporte | Resposta válida | SLO |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| POST /auth/register | 191 | 24.33 | 45.39 | 0.00% | 0.00% | 0.00% | 100.00% | Atendido |
+| POST /auth/login | 191 | 21.54 | 32.75 | 0.00% | 0.00% | 0.00% | 100.00% | Atendido |
+| GET /auth/me | 191 | 1.58 | 2.30 | 0.00% | 0.00% | 0.00% | 100.00% | Atendido |
+| GET /products | 1409 | 734.51 | 817.09 | 0.00% | 0.00% | 0.00% | 100.00% | Violado |
+| GET /search/products | 1409 | 1797.48 | 2016.86 | 0.00% | 0.00% | 0.00% | 100.00% | Violado |
+| GET /orders | 1409 | 53.94 | 68.05 | 26.61% | 0.00% | 0.00% | 73.39% | Violado |
+
+Thresholds violados: 8
+valid_response{endpoint:GET /orders}: rate>=0.99
+valid_response: rate>=0.99
+checks{phase:load}: rate>=0.99
+http_req_duration{phase:load}: avg<=400
+application_errors{endpoint:GET /orders}: rate<=0.01
+application_errors: rate<=0.01
+http_req_duration{endpoint:GET /search/products,phase:load}: avg<=400
+http_req_duration{endpoint:GET /products,phase:load}: avg<=400
+time="2026-12-11T16:00:06Z" level=error msg="thresholds on metrics 'application_errors, application_errors{endpoint:GET /orders}, checks{phase:load}, http_req_duration{endpoint:GET /products,phase:load}, http_req_duration{endpoint:GET /search/products,phase:load}, http_req_duration{phase:load}, valid_response, valid_response{endpoint:GET /orders}' have been crossed"

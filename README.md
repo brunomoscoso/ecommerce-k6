@@ -133,7 +133,7 @@ A rotina de setup também chama GET /status. A consulta de pedidos é somente le
 ## 6. Relatórios e investigação do bônus
 
 - `reports/dashboard.html`: dashboard HTML nativo do k6, gerado ao fim da execução de carga.
-- `reports/summary.json`: saída agregada real por endpoint, produzida por handleSummary.
+- `reports/summary.json`: saída agregada real por endpoint, produzida por handleSummary; o bloco setup_data é omitido para não exportar tokens de autenticação.
 - `reports/evidencias.md`: documentação de resultados, exemplos de requisição, amostras e violações de SLO.
 - `reports/execution.log`: saída real de terminal.
 - `reports/evidencias.pdf`: documento de evidência da execução de 11/12/2026.

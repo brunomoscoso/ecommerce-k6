@@ -1,0 +1,8 @@
+[
+  {"q":"Notebook","category":"Electronics","page":1,"limit":10},
+  {"q":"Smartphone","category":"Computers","page":1,"limit":10},
+  {"q":"Headphone","category":"Smartphones","page":2,"limit":5},
+  {"q":"Livro","category":"Home","page":1,"limit":15},
+  {"q":"Monitor","category":"Books","page":1,"limit":20},
+  {"q":"Running Shoes","category":"Fashion","page":2,"limit":10}
+]
